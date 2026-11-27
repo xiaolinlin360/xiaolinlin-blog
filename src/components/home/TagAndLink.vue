@@ -152,7 +152,7 @@ const linkAttrs = (href?: string) =>
   transition: transform 0.18s;
   /* 消除 a 标签默认的下划线 */
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer), pointer;
 
   svg {
     width: 13px;
@@ -177,7 +177,7 @@ const linkAttrs = (href?: string) =>
   transition: color 0.15s;
   /* 消除 a 标签默认的下划线 */
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer), pointer;
 
   /* Element Plus 图标只带 viewBox，必须自己给尺寸 */
   :deep(svg) {

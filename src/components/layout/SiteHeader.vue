@@ -158,7 +158,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', handleScroll))
   background-color: transparent;
   color: $my-text-sub;
   font-size: 17px;
-  cursor: pointer;
+  cursor: var(--cur-pointer), pointer;
 
   :deep(svg) {
     width: 1em;

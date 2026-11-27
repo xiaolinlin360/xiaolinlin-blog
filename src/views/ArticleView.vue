@@ -147,7 +147,7 @@ onMounted(async () => {
       font-family: inherit;
       font-size: 14px;
       color: $my-text-sub;
-      cursor: pointer;
+      cursor: var(--cur-pointer), pointer;
       outline: none;
       transition: color 0.3s ease;
 

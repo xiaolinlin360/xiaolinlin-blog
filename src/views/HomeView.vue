@@ -188,7 +188,7 @@ const welcome = '欢迎来自地球的朋友 🌏'
     font-size: 12px;
     color: $my-text-light;
     text-align: center;
-    cursor: pointer;
+    cursor: var(--cur-pointer), pointer;
     list-style: none;
 
     &::before {
@@ -315,5 +315,10 @@ const welcome = '欢迎来自地球的朋友 🌏'
   .side-left {
     display: none;
   }
+}
+/* 背景插画会从卡片后面透出来：垫一层近乎不透明的页面底色，
+   保证左栏这些 13px 小字永远压在干净底上（不然人物正好糊在文字后面） */
+.card-content {
+  background-color: color-mix(in srgb, var(--my-bg-page) 86%, transparent);
 }
 </style>

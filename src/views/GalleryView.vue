@@ -61,7 +61,7 @@ onMounted(async () => {
     width: 200px;
     padding: 10px 10px 0;
     text-align: center;
-    cursor: pointer;
+    cursor: var(--cur-pointer), pointer;
 
     /* 米白纸张（有一点渐变，不是死白）+ 1px 描边 + 两层阴影 */
     background: linear-gradient(168deg, #fffefb, #fbf6f0);

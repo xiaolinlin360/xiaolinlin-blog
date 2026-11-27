@@ -120,7 +120,7 @@ const excerptOf = (item: ArticleItem) =>
     }
 
     .title {
-      cursor: pointer;
+      cursor: var(--cur-pointer), pointer;
       font-size: 20px;
       font-weight: 500;
       color: $my-text-main;
@@ -162,7 +162,7 @@ const excerptOf = (item: ArticleItem) =>
 
     .more {
       display: block;
-      cursor: pointer;
+      cursor: var(--cur-pointer), pointer;
       margin-top: 6px;
       text-align: right;
       font-size: 16px;

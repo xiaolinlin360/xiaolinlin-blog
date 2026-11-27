@@ -26,15 +26,20 @@
   --my-content-width: 1380px;
 
   /* 字体：Outfit 管英文和数字，霞鹜文楷管中文，等宽字体给代码 */
-  --my-font-base: 'Outfit Variable', 'LXGW WenKai Screen', 'PingFang SC', 'Microsoft YaHei',
-    sans-serif;
+  --my-font-base:
+    'Outfit Variable', 'LXGW WenKai Screen', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --my-font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+
+  /* 背景插画的透明度：浅色底上可以亮一点 */
+  --my-art-opacity: 0.5;
 }
 
 /* 手动切深色：给 html 加 .dark 类 */
 html.dark {
   color-scheme: dark;
   @include apply-theme(dark);
+  /* 深色底上收着点，不然白白一大片抢正文 */
+  --my-art-opacity: 0.4;
 }
 
 /* 没手动选过时跟随系统；手动选了 .light 就盖掉这段 */
@@ -42,6 +47,7 @@ html.dark {
   :root:not(.light) {
     color-scheme: dark;
     @include apply-theme(dark);
+    --my-art-opacity: 0.4;
   }
 }
 
@@ -103,4 +109,52 @@ samp {
 a {
   color: var(--my-accent-color);
   text-decoration: none;
+}
+
+/* ============================================================
+   自定义鼠标皮肤
+   素材在 public/cur/：default/pointer 是原版（白底，深色主题用），
+   -ink 是反色版（浅色主题用，不然白鼠标在浅底上几乎看不见）。
+   .cur 文件自带热点坐标（箭头 3,2 / 手指 10,2），浏览器直接读，CSS 里不用写。
+   兜底一定是 auto / pointer：文件 404 或浏览器不认时退回系统光标，不会"整页没鼠标"。
+   ============================================================ */
+:root {
+  --cur-default: url('/cur/default-ink.cur');
+  --cur-pointer: url('/cur/pointer-ink.cur');
+}
+
+html.dark {
+  --cur-default: url('/cur/default.cur');
+  --cur-pointer: url('/cur/pointer.cur');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --cur-default: url('/cur/default.cur');
+    --cur-pointer: url('/cur/pointer.cur');
+  }
+}
+
+html,
+body {
+  cursor: var(--cur-default), auto;
+}
+
+/* 链接要显式写：浏览器的 UA 样式表里有 a:-webkit-any-link{cursor:pointer}，
+   它会盖掉从 html 继承下来的自定义指针 */
+a,
+button,
+summary,
+[role='button'],
+label[for],
+select,
+input[type='submit'],
+input[type='button'] {
+  cursor: var(--cur-pointer), pointer;
+}
+/* 输入框必须是文字光标，否则删改一个字都找不着插入点 */
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
+textarea,
+[contenteditable='true'] {
+  cursor: text;
 }

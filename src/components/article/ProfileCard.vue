@@ -57,7 +57,6 @@ onMounted(async () => {
 .profile-card {
   padding: 24px 20px 18px;
   border-radius: 16px;
-  background-color: $my-bg-card;
   border: 1px solid $my-border-color;
 
   .tagline {

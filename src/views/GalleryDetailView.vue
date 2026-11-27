@@ -155,7 +155,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       background: $my-shadow-color;
       border: 1px solid $my-shadow-color;
       border-radius: 50%;
-      cursor: pointer;
+      cursor: var(--cur-pointer), pointer;
       transform: translateY(-50%);
       transition: 0.25s;
 
@@ -226,7 +226,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       overflow: hidden;
       border: 2px solid transparent;
       border-radius: 8px;
-      cursor: pointer;
+      cursor: var(--cur-pointer), pointer;
       opacity: 0.65;
       transition:
         opacity 0.15s,

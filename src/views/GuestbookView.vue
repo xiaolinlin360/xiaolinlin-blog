@@ -372,7 +372,7 @@ onMounted(async () => {
         gap: 6px;
         font-size: 13px;
         color: $my-text-sub;
-        cursor: pointer;
+        cursor: var(--cur-pointer), pointer;
         user-select: none;
 
         .sign {
@@ -417,7 +417,7 @@ onMounted(async () => {
           font-size: 13px;
           line-height: 1.6;
           color: $my-text-sub;
-          cursor: pointer;
+          cursor: var(--cur-pointer), pointer;
           transition: color 0.15s;
 
           &:hover {
@@ -455,7 +455,7 @@ onMounted(async () => {
         font-family: inherit;
         font-size: 13px;
         color: $my-accent-color;
-        cursor: pointer;
+        cursor: var(--cur-pointer), pointer;
         transition:
           background-color 0.15s,
           color 0.15s;
@@ -558,7 +558,7 @@ onMounted(async () => {
     font-family: inherit;
     font-size: 13px;
     color: $my-text-sub;
-    cursor: pointer;
+    cursor: var(--cur-pointer), pointer;
 
     &:hover {
       color: $my-accent-color;

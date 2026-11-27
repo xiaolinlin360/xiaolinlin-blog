@@ -18,6 +18,7 @@ const year = new Date().getFullYear()
   max-width: 80%;
   object-fit: cover;
   margin: 0 auto;
+  opacity: 0.75;
 }
 .site-footer {
   margin-top: 64px;
