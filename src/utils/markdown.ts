@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js/lib/common'
+import { API_BASE } from './http'
 
 export interface Heading {
   /** 1 = 一级标题（对应 md 的单个 #） */
@@ -27,6 +28,10 @@ const md = new MarkdownIt({
   },
 })
 
+// 正文里的图如果是 /data/xxx 这种相对路径，补上后端域名；外链原样不动。
+// 不补的话 <img src="/data/..."> 会去前端域名下找，直接 404。
+const fixImageSrc = (html: string) => html.replace(/src="(\/data\/[^"]*)"/g, `src="${API_BASE}$1"`)
+
 /**
  * 渲染 markdown，同时把标题抽出来给右侧目录用。
  *
@@ -49,5 +54,5 @@ export const renderMarkdown = (source: string) => {
     })
   })
 
-  return { html: md.renderer.render(tokens, md.options, {}), headings }
+  return { html: fixImageSrc(md.renderer.render(tokens, md.options, {})), headings }
 }

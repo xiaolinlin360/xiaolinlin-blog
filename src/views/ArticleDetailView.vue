@@ -38,7 +38,8 @@
         </div>
       </div>
 
-      <div class="content">{{ article.content }}</div>
+      <!-- 正文：markdown 渲染出来的 HTML（和随笔共用 utils/markdown.ts + style/markdown.scss） -->
+      <div class="markdown article-body" v-html="html"></div>
 
       <!-- 附件下载 -->
       <div v-if="article.attachments.length" class="attachments">
@@ -78,6 +79,7 @@ import {
 } from '@/api/article'
 import { getProfile } from '@/api/profile'
 import { API_BASE } from '@/utils/http'
+import { renderMarkdown } from '@/utils/markdown'
 import { coverOf, dateOf } from '@/utils/format'
 import CommentBox from '@/components/article/CommentBox.vue'
 
@@ -85,6 +87,7 @@ const route = useRoute()
 const id = String(route.params.uuid ?? '') //直接通过路由拿到id
 
 const article = ref<ArticleDetail | null>(null)
+const html = ref('') // 正文渲染出来的 HTML
 const ownerId = ref('')
 const failed = ref(false)
 
@@ -132,6 +135,7 @@ onMounted(async () => {
   try {
     const [detail, profile] = await Promise.all([getArticleDetail(id), getProfile()])
     article.value = detail
+    html.value = renderMarkdown(detail.content).html
     ownerId.value = profile.id
 
     // 这篇以前收藏过没有（本地记的）
@@ -298,13 +302,9 @@ onMounted(async () => {
       color: $my-text-sub;
     }
 
-    .content {
+    /* 正文排版交给全局的 .markdown（style/markdown.scss），这里只留间距 */
+    .article-body {
       margin-top: 22px;
-      font-size: 15px;
-      line-height: 2;
-      color: $my-text-main;
-      /* 正文里的换行原样保留 */
-      white-space: pre-wrap;
     }
   }
 

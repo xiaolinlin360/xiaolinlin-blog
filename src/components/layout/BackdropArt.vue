@@ -1,14 +1,11 @@
+<!-- 纯装饰层：背景图片 -->
 <template>
-  <!-- 纯装饰层：不参与布局、不吃鼠标事件、不进无障碍树 -->
   <div class="backdrop-art" aria-hidden="true">
     <img :src="art" alt="" decoding="async" />
   </div>
 </template>
 
 <script setup lang="ts">
-/**
- * 背景插画（半透明底纹）。
- */
 import art from '@/assets/bg/acgn-girl.png'
 </script>
 
