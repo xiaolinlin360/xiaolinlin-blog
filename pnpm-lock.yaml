@@ -23,6 +23,9 @@ importers:
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.45(typescript@6.0.3))
+      aegis-web-sdk:
+        specifier: ^1.41.18
+        version: 1.41.18
       axios:
         specifier: ^1.20.0
         version: 1.21.1
@@ -695,6 +698,9 @@ packages:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
     hasBin: true
+
+  aegis-web-sdk@1.41.18:
+    resolution: {integrity: sha512-vGheYOVjlitQuzK8Om5kgEfuU9l9EKdAIcUXim0hDnj+LdkzaeM8fUKBQdhkPBNm6FSmIrz5pL1ZnRUZTakXEg==}
 
   agent-base@6.0.2:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
@@ -1726,6 +1732,9 @@ packages:
       typescript:
         optional: true
 
+  web-vitals@4.2.4:
+    resolution: {integrity: sha512-r4DIlprAGwJ7YM11VZp4R884m0Vmgr6EAKe3P+kO0PPj3Unqyvv59rczf6UiGcb9Z8QxZVcqKNwv/g0WNdWwsw==}
+
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
 
@@ -2346,6 +2355,10 @@ snapshots:
       vue: 3.5.45(typescript@6.0.3)
 
   acorn@8.19.0: {}
+
+  aegis-web-sdk@1.41.18:
+    dependencies:
+      web-vitals: 4.2.4
 
   agent-base@6.0.2:
     dependencies:
@@ -3288,6 +3301,8 @@ snapshots:
       '@vue/shared': 3.5.45
     optionalDependencies:
       typescript: 6.0.3
+
+  web-vitals@4.2.4: {}
 
   webpack-virtual-modules@0.6.2: {}
 
