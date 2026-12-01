@@ -18,6 +18,11 @@ jobs:
         with:
           node-version: '20'
           cache: 'pnpm'
+      - name: 🔧 生成 .env 文件
+        run: |
+          echo "VITE_AEGIS_ID=${{ secrets.VITE_AEGIS_ID }}" >> .env
+          echo "VITE_AEGIS_URL=${{ secrets.VITE_AEGIS_URL }}" >> .env
+          echo "VITE_API_BASE=${{ secrets.VITE_API_BASE }}" >> .env
       - name: 📦 安装依赖并打包
         run: |
           pnpm install --frozen-lockfile
