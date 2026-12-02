@@ -81,6 +81,7 @@ import { getProfile } from '@/api/profile'
 import { API_BASE } from '@/utils/http'
 import { renderMarkdown } from '@/utils/markdown'
 import { coverOf, dateOf } from '@/utils/format'
+import { aegis } from '@/utils/Aegis'
 import CommentBox from '@/components/article/CommentBox.vue'
 
 const route = useRoute()
@@ -105,6 +106,8 @@ const isPraised = ref(false) //是不是已经收藏过这篇
 
 /** 点一下收藏，再点一下取消（本地记 id，后端只管加减数字） */
 const togglePraise = async () => {
+  // 埋点：按钮点击频率（和下面的成功事件一起，就能算收藏的转化率）
+  aegis.reportEvent({ name: 'click_praise:收藏按钮点击', ext1: id })
   try {
     if (isPraised.value) {
       const { praise_count } = await offPraiseArticle(id)
@@ -114,11 +117,13 @@ const togglePraise = async () => {
         JSON.stringify(readPraised().filter((item) => item !== id)),
       )
       isPraised.value = false
+      aegis.reportEvent({ name: 'article_praise:取消收藏事件', ext1: id, ext2: 'off' })
     } else {
       const { praise_count } = await praiseArticle(id)
       article.value!.praise_count = praise_count
       localStorage.setItem('praised-articles', JSON.stringify([...readPraised(), id]))
       isPraised.value = true
+      aegis.reportEvent({ name: 'article_praise:收藏事件', ext1: id, ext2: 'on' })
     }
   } catch (error) {
     console.error('切换收藏失败', error)
@@ -132,10 +137,19 @@ const readMinutes = computed(() => Math.max(1, Math.ceil(wordCount.value / 200))
 const isOwner = computed(() => !ownerId.value || article.value?.user_id === ownerId.value)
 
 onMounted(async () => {
+  const startedAt = performance.now() // 从进页面到数据就绪花了多久
   try {
     const [detail, profile] = await Promise.all([getArticleDetail(id), getProfile()])
     article.value = detail
     html.value = renderMarkdown(detail.content).html
+
+    // 埋点：一次阅读 + 首屏数据耗时（后台能看分布，也能按文章 id 对比）
+    aegis.reportEvent({ name: 'article_read:阅读文章', ext1: id })
+    aegis.reportTime({
+      name: 'article_detail_ready:单文章渲染数据耗时',
+      duration: Math.round(performance.now() - startedAt),
+      ext1: id,
+    })
     ownerId.value = profile.id
 
     // 这篇以前收藏过没有（本地记的）

@@ -24,7 +24,8 @@
             class="input"
             type="text"
             maxlength="30"
-            placeholder="2-30 个字" />
+            placeholder="2-30 个字"
+          />
         </label>
 
         <label class="field">
@@ -34,7 +35,8 @@
             v-model="content"
             class="input textarea"
             maxlength="500"
-            placeholder="写点什么吧…" />
+            placeholder="写点什么吧…"
+          />
         </label>
 
         <!-- 颜文字：最近用过的 + 精选，点一下插到光标处 -->
@@ -54,7 +56,8 @@
                     v-for="item in recent"
                     :key="item"
                     class="chip"
-                    @click="insertKaomoji(item)">
+                    @click="insertKaomoji(item)"
+                  >
                     {{ item }}
                   </span>
                 </div>
@@ -77,7 +80,8 @@
             class="input"
             type="email"
             maxlength="100"
-            placeholder="填了我也许会给你回信" />
+            placeholder="填了我也许会给你回信"
+          />
         </label>
 
         <p v-if="error" class="error">{{ error }}</p>
@@ -123,9 +127,15 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick } from 'vue'
 import { ChatLineSquare, Promotion } from '@element-plus/icons-vue'
-import { getGuestbooks, getTotalGuestbook, insertGuestbook, type GuestbookItem } from '@/api/guestbook'
+import {
+  getGuestbooks,
+  getTotalGuestbook,
+  insertGuestbook,
+  type GuestbookItem,
+} from '@/api/guestbook'
 import { getProfile } from '@/api/profile'
 import { dateOf } from '@/utils/format'
+import { aegis } from '@/utils/Aegis'
 
 /** 留言列表里的一条（reply / replied_at 由后端带回） */
 type MessageItem = GuestbookItem
@@ -217,6 +227,9 @@ const load = async (page = 1) => {
 const loadMore = () => load(pageNum.value + 1)
 
 const submit = async () => {
+  // 埋点：递纸条按钮的点击频率
+  aegis.reportEvent('click_guestbook_submit:留言按钮点击')
+
   error.value = ''
   notice.value = ''
 
@@ -226,6 +239,7 @@ const submit = async () => {
   sending.value = true
   try {
     await insertGuestbook(nickname.value.trim(), content.value.trim(), email.value.trim())
+    aegis.reportEvent('guestbook_submit:提交事件')
     content.value = ''
     notice.value = '留言成功，谢谢你的小纸条 🎉'
     await load(1)
