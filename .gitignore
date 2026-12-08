@@ -25,7 +25,6 @@ coverage
 *.sw?
 .claude
 .screens
-.env
 
 *.tsbuildinfo
 
