@@ -117,6 +117,12 @@ const excerptOf = (item: ArticleItem) =>
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
+
+      @media (max-width: 600px) {
+        flex-direction: column;
+        gap: 6px;
+        overflow-wrap: anywhere;
+      }
     }
 
     .title {

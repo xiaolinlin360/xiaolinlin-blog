@@ -196,7 +196,7 @@ onMounted(async () => {
       .cover {
         float: right;
         width: 480px;
-        max-height: 280px;
+        max-height: 480px;
         object-fit: cover;
         border-radius: 10px;
         border: 1px solid $my-border-color;

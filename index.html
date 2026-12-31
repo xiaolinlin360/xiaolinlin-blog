@@ -2,24 +2,211 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" href="/title.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>逸刻 · 记录与分享</title>
+    <title>喵(៸៸᳐⦁⩊⦁៸៸᳐ )੭ﾞ</title>
+    <link rel="preload" href="/avatar.webp" as="image">
     <script>
       // 在 Vue 挂载前就把 .dark / .light 挂到 <html> 上，
       // 不然深色用户会先看到一帧白屏闪烁。
       // 读的是 @vueuse/core 的同一个 key，逻辑跟 src/composables/useTheme.ts 对齐。
       ;(() => {
-        const saved = localStorage.getItem('vueuse-color-scheme')
+        let saved
+        try {
+          saved = localStorage.getItem('vueuse-color-scheme')
+        } catch {
+          // 禁用浏览器存储时仍可跟随系统主题。
+        }
         const followSystem = !saved || saved === 'auto'
         const dark =
           saved === 'dark' || (followSystem && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.classList.add(dark ? 'dark' : 'light')
       })()
     </script>
+    <!-- 首屏样式内联，下载 Vue 和首个路由期间也能显示。 -->
+    <style>
+      #boot {
+        --paper: #f5f5f5;
+        --ink: #494260;
+        --line: #6758940b;
+        --glow: #b59af638;
+        --size: clamp(124px, 24vmin, 184px);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background:
+          radial-gradient(circle at center, var(--glow), transparent 46vmin),
+          linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 20px 20px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20px 20px,
+          var(--paper);
+        color: var(--ink);
+        font: 600 18px/1.5 system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        transition: opacity .32s ease;
+      }
+      .dark #boot {
+        --paper: #1a1a1a;
+        --ink: #eeeaff;
+        --line: #ffffff07;
+        --glow: #a185ff24;
+      }
+      #boot .portrait {
+        position: relative;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        animation: boot-breathe 2.6s ease-in-out infinite;
+      }
+      #boot .portrait::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: conic-gradient(#b092ff, #ffabce, #ffcd83, #79d9f5, #b092ff);
+        box-shadow: 0 0 30px var(--glow);
+        animation: boot-spin 5s linear infinite;
+      }
+      #boot .face {
+        position: absolute;
+        inset: 3px;
+        border: 6px solid var(--paper);
+        border-radius: inherit;
+        background: var(--paper);
+        display: grid;
+        place-items: center;
+      }
+      #boot .face::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: url('/avatar.webp') center / cover no-repeat;
+      }
+      #boot .spark {
+        position: absolute;
+        width: 12%;
+        height: 12%;
+        top: 5%;
+        right: -6%;
+        background: #ffbf65;
+        clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+        animation: boot-twinkle 2.6s ease-in-out infinite;
+      }
+      #boot .spark + .spark {
+        top: 75%;
+        left: -9%;
+        width: 9%;
+        height: 9%;
+        background: #ac93fb;
+        animation-delay: -1.3s;
+      }
+      #boot .percent {
+        margin-top: 24px;
+        letter-spacing: .04em;
+      }
+      #boot a {
+        margin-top: 12px;
+        color: inherit;
+        font: 14px/1.6 system-ui, sans-serif;
+        text-decoration: underline;
+      }
+      #boot.done { opacity: 0; pointer-events: none; }
+      @keyframes boot-breathe {
+        0%, 100% { transform: scale(.94); opacity: .84; }
+        50% { transform: scale(1.025); opacity: 1; }
+      }
+      @keyframes boot-spin { to { transform: rotate(1turn); } }
+      @keyframes boot-twinkle {
+        0%, 100% { transform: scale(.55) rotate(-15deg); opacity: .45; }
+        50% { transform: scale(1.1) rotate(15deg); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot { transition: none; }
+        #boot .portrait, #boot .portrait::before, #boot .spark { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="boot">
+      <div class="portrait" aria-hidden="true">
+        <div class="face">ฅ^•ﻌ•^ฅ</div>
+        <i class="spark"></i><i class="spark"></i>
+      </div>
+      <div role="status" aria-label="博客加载中">
+        <div class="percent" aria-hidden="true">0%</div>
+      </div>
+      <a href="" hidden>加载时间较长，点击刷新</a>
+    </div>
+    <noscript>请开启 JavaScript 后刷新页面。<style>#boot { display: none; }</style></noscript>
+    <div id="app" inert></div>
+    <script>
+      ;(() => {
+        const boot = document.getElementById('boot')
+        const percent = boot.querySelector('.percent')
+        const retry = boot.querySelector('a')
+        const warning = setTimeout(() => { retry.hidden = false }, 12000)
+        const { common, pages, home } = JSON.parse(document.getElementById('boot-assets').textContent)
+        const path = location.pathname === '/' ? home : location.pathname
+        const page = Object.keys(pages).find(route =>
+          new RegExp('^' + route.replace(/:\w+/g, '[^/]+') + '/?$', 'i').test(path)
+        )
+        const pending = new Set([...common, ...(pages[page] ?? [])])
+        const total = pending.size
+
+        // 直接观察浏览器已完成的请求，预加载、缓存命中、重复引用只算一次。
+        // 不重新 fetch 资源。所有文件到齐后，留到首屏渲染完成再显示 100%。
+        let observer
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes('resource') && total) {
+          observer = new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) {
+              const url = new URL(entry.name)
+              if (url.origin !== location.origin || entry.responseStatus >= 400) continue
+              if (pending.delete(url.pathname.slice(1))) {
+                const progress = Math.floor(100 * (total - pending.size) / total)
+                percent.textContent = Math.min(progress, 99) + '%'
+              }
+            }
+          })
+          observer.observe({ type: 'resource', buffered: true })
+        } else {
+          percent.textContent = '加载中…'
+        }
+
+        function stopTracking() {
+          clearTimeout(warning)
+          observer?.disconnect()
+        }
+
+        window.addEventListener('blog:error', () => {
+          stopTracking()
+          percent.textContent = '加载失败'
+          retry.textContent = '点击重新加载'
+          retry.hidden = false
+        }, { once: true })
+
+        window.addEventListener('blog:ready', () => {
+          stopTracking()
+          document.getElementById('app').removeAttribute('inert')
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            boot.remove()
+            return
+          }
+          percent.textContent = '100%'
+          retry.hidden = true
+          boot.classList.add('done')
+          setTimeout(() => boot.remove(), 350)
+        }, { once: true })
+      })()
+    </script>
+    <!-- 让 Vite 将全局样式和应用一起异步加载，避免样式表挡住第一帧。 -->
+    <script type="module">
+      import('/src/main.ts').catch((error) => {
+        console.error('博客启动失败', error)
+        window.dispatchEvent(new Event('blog:error'))
+      })
+    </script>
   </body>
 </html>

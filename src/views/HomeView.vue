@@ -2,7 +2,7 @@
   <div class="home-layout">
     <!-- ① 左栏 -->
     <aside class="side side-left">
-      <SideCard title="博客统计">
+      <SideCard class="blog-stats" title="博客统计">
         <div class="stat-row card-content">
           <div v-for="item in stats" :key="item.label" class="stat">
             <span class="label">{{ item.label }}</span>
@@ -49,11 +49,7 @@
         </div>
       </SideCard>
 
-      <SideCard title="广告">
-        <div class="card-content">
-          <div class="ad-slot">广告位</div>
-        </div>
-      </SideCard>
+      <!-- 预留广告位 -->
     </aside>
 
     <!-- ② 中栏 -->
@@ -70,18 +66,33 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { getBlogStats, type BlogStats } from '@/api/article'
 import SideCard from '@/components/home/SideCard.vue'
 import TechWall from '@/components/home/TechWall.vue'
 import HeroSection from '@/components/home/HeroSection.vue'
 import ArticleList from '@/components/home/ArticleList.vue'
+
 const buildOpen = ref(false)
-// 先写死，以后接接口再换
-const stats = [
-  { label: '运营时长', value: '2年2个月' },
-  { label: '上次更新', value: '9 天前' },
-  { label: '总字数', value: '1.06 万' },
-]
+const summary = ref<BlogStats>()
+const stats = computed(() => {
+  const { runningDays, daysSincePost, wordCount } = summary.value ?? {}
+  const lastPost = daysSincePost === 0 ? '今天' : `${daysSincePost} 天前`
+  const words = wordCount && wordCount >= 10000 ? `${(wordCount / 10000).toFixed(2)} 万` : wordCount
+  return [
+    { label: '运营时长', value: runningDays == null ? '—' : `${runningDays} 天` },
+    { label: '上次更新', value: daysSincePost == null ? '—' : lastPost },
+    { label: '总字数', value: words ?? '—' },
+  ]
+})
+
+onMounted(async () => {
+  try {
+    summary.value = await getBlogStats()
+  } catch (error) {
+    console.error('获取博客统计失败', error)
+  }
+})
 
 const infos = [
   { label: '图片存储', value: '自建 /data 目录' },
@@ -260,16 +271,6 @@ const welcome = '欢迎来自地球的朋友 🌏'
   color: $my-text-main;
 }
 
-/* ---------- 广告 ---------- */
-.ad-slot {
-  padding: 28px 12px;
-  border: 1px dashed $my-border-color;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 13px;
-  color: $my-text-light;
-}
-
 /* ---------- 中栏 / 右栏 ---------- */
 .middle {
   min-height: 90vh;
@@ -296,7 +297,7 @@ const welcome = '欢迎来自地球的朋友 🌏'
   top: 88px; /* 顶栏 64px + 留 24px 缝 */
 }
 
-/* ---------- 响应式：窄了就先丢右栏，再丢左栏 ---------- */
+/* ---------- 响应式：窄屏只保留统计卡片 ---------- */
 @media (max-width: 1340px) {
   .home-layout {
     grid-template-columns: 300px minmax(0, 1fr);
@@ -310,10 +311,20 @@ const welcome = '欢迎来自地球的朋友 🌏'
 @media (max-width: 1000px) {
   .home-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
+  /* 让统计卡片排在个人介绍和文章列表之间。 */
+  .middle {
+    display: contents;
+  }
   .side-left {
-    display: none;
+    position: static;
+    grid-row: 2;
+
+    > :not(.blog-stats) {
+      display: none;
+    }
   }
 }
 /* 背景插画会从卡片后面透出来：垫一层近乎不透明的页面底色，

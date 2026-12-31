@@ -14,6 +14,16 @@
         >
           <component :is="item.icon" />
         </RouterLink>
+        <a
+          class="nav-link"
+          href="https://www.travellings.cn/go.html"
+          target="_blank"
+          rel="noopener"
+          title="开往-友链接力"
+          aria-label="开往-友链接力（新窗口打开）"
+        >
+          <span class="train-icon" aria-hidden="true">&#xe001;</span>
+        </a>
       </nav>
 
       <button
@@ -63,6 +73,15 @@ onBeforeUnmount(() => window.removeEventListener('scroll', handleScroll))
 </script>
 
 <style scoped lang="scss">
+@font-face {
+  font-family: 'Blog Train';
+  src: url('@/assets/train.woff') format('woff');
+}
+
+.train-icon {
+  font: 1em/1 'Blog Train';
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -171,6 +190,35 @@ onBeforeUnmount(() => window.removeEventListener('scroll', handleScroll))
   &:hover {
     color: $my-accent-color;
     border-color: $my-accent-color;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-inner {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: clamp(14px, 4vw, 18px);
+    letter-spacing: 0.5px;
+  }
+
+  .nav {
+    min-width: 0;
+    gap: 0;
+  }
+
+  .nav-link {
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .theme-btn {
+    flex: none;
+    width: 32px;
+    height: 32px;
   }
 }
 </style>

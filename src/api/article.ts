@@ -1,5 +1,13 @@
 import { http } from '@/utils/http'
 
+export interface BlogStats {
+  runningDays: number | null
+  daysSincePost: number | null
+  wordCount: number
+}
+
+export const getBlogStats = () => http<BlogStats>('GET', '/stats/blog')
+
 export interface ArticleLabel {
   id: string
   label_name: string

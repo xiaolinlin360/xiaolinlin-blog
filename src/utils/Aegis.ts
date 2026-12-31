@@ -9,10 +9,15 @@ import Aegis from 'aegis-web-sdk'
 const UIN_KEY = 'yike-uin'
 
 // 匿名访客 ID：第一次访问生成，之后一直复用。监控后台能按它把同一个人的多次访问串起来
-let uin = localStorage.getItem(UIN_KEY)
-if (!uin) {
-  uin = `anon-${crypto.randomUUID()}`
-  localStorage.setItem(UIN_KEY, uin)
+let uin = ''
+try {
+  uin = localStorage.getItem(UIN_KEY) || ''
+  if (!uin && typeof crypto.randomUUID === 'function') {
+    uin = `anon-${crypto.randomUUID()}`
+    localStorage.setItem(UIN_KEY, uin)
+  }
+} catch {
+  // 禁用存储时跳过访客 ID 持久化，避免监控阻断博客启动。
 }
 
 export const aegis = new Aegis({

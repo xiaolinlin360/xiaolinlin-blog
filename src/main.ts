@@ -1,7 +1,7 @@
 // 监控要尽早初始化：放在所有 import 之前，才能抓到 Vue 挂载前后抛的错
 import './utils/Aegis'
 
-import { createApp } from 'vue'
+import { createApp, nextTick } from 'vue'
 import { createPinia } from 'pinia'
 
 // 字体：拉丁文用 Outfit，中文用霞鹜文楷，代码用 JetBrains Mono（都是本地打包，不走外网）
@@ -27,3 +27,8 @@ trackPageStay(router)
 trackPageView(router)
 
 app.mount('#app')
+
+// 只等首个懒加载路由和 Vue 的 DOM 更新，不让第三方图片阻塞首屏。
+await router.isReady()
+await nextTick()
+window.dispatchEvent(new Event('blog:ready'))
